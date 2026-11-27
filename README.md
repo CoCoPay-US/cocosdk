@@ -1,6 +1,6 @@
 # CoCoPay 商户接入 SDK
 
-CoCoPay 支付网关官方商户 SDK，覆盖：代收下单/查询、代付下单/查询、余额查询、异步通知验签。
+CoCoPay 支付网关官方商户 SDK，覆盖：普通及虚拟币代收/代付下单与查询、余额查询、异步通知验签。
 
 仓库地址：https://github.com/CoCoPay-US/cocosdk
 

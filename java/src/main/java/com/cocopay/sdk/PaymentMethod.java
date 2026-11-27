@@ -27,4 +27,8 @@ public final class PaymentMethod {
     public static final String PAYOUT_DEBIT_CARD = "debitcard";
     /** 银行账户（USD 需同时传 routingCode，ACH 路由编号） */
     public static final String PAYOUT_BANK_CARD = "bankcard";
+    /** Chime（account 为 Chime 标识） */
+    public static final String PAYOUT_CHIME = "chime";
+    /** Zelle（account 为邮箱或手机号） */
+    public static final String PAYOUT_ZELLE = "zelle";
 }

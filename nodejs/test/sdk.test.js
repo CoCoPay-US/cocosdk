@@ -154,3 +154,39 @@ test('代收下单发送 device_id', async () => {
     await new Promise((resolve) => server.close(resolve))
   }
 })
+
+test('虚拟币代收下单与响应字段', async () => {
+  const http = require('http')
+  const {CocopayClient} = require('../src/client')
+  const {privateKey} = genKeyPair()
+  let requestBody
+  let requestPath
+  const server = http.createServer((req, res) => {
+    const chunks = []
+    req.on('data', (chunk) => chunks.push(chunk))
+    req.on('end', () => {
+      requestPath = req.url
+      requestBody = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+      res.setHeader('Content-Type', 'application/json')
+      res.end('{"code":200,"data":{"order_no":"C10001","pay_address":"TAddress","network":"TRC20","currency":"USDT","address_expire_seconds":1800,"address_expire_time":1764335486000}}')
+    })
+  })
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  try {
+    const client = new CocopayClient({
+      baseUrl: `http://127.0.0.1:${server.address().port}`,
+      mchNo: '100000',
+      privateKey,
+    })
+    const resp = await client.createCryptoCollectionOrder({
+      mch_order_no: 'CC001', currency: 'USDT', network: 'TRC20', amount: '20.00', client_ip: '203.0.113.10',
+    })
+    assert.strictEqual(requestPath, '/v1/crypto/collection/create')
+    assert.strictEqual(requestBody.network, 'TRC20')
+    assert.strictEqual(resp.pay_address, 'TAddress')
+    assert.strictEqual(resp.address_expire_seconds, 1800)
+    assert.strictEqual(parseOrderNotify('{"order_no":"C10001","network":"TRC20"}').network, 'TRC20')
+  } finally {
+    await new Promise((resolve) => server.close(resolve))
+  }
+})

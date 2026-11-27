@@ -156,3 +156,49 @@ func TestCreateCollectionOrderSendsDeviceID(t *testing.T) {
 		t.Fatalf("device_id not sent: %#v", requestBody)
 	}
 }
+
+func TestCreateCryptoCollectionOrder(t *testing.T) {
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var requestBody map[string]interface{}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != PathCryptoCollectionCreate {
+			t.Errorf("unexpected path: %s", r.URL.Path)
+		}
+		if err := json.NewDecoder(r.Body).Decode(&requestBody); err != nil {
+			t.Errorf("decode request body: %v", err)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"code":200,"data":{"order_no":"C10001","pay_address":"TAddress","network":"TRC20","currency":"USDT","address_expire_seconds":1800,"address_expire_time":1764335486000}}`))
+	}))
+	defer server.Close()
+
+	client, err := NewClient(Config{BaseURL: server.URL, MchNo: "100000", PrivateKey: key})
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp, err := client.CreateCryptoCollectionOrder(context.Background(), &CreateCryptoCollectionOrderRequest{
+		MchOrderNo: "CC001", Currency: "USDT", Network: "TRC20", Amount: "20.00", ClientIP: "203.0.113.10",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if requestBody["network"] != "TRC20" || requestBody["amount"] != "20.00" {
+		t.Fatalf("unexpected request body: %#v", requestBody)
+	}
+	if resp.PayAddress != "TAddress" || resp.Network != "TRC20" || resp.AddressExpireSeconds != 1800 || resp.AddressExpireTime != 1764335486000 {
+		t.Fatalf("unexpected response: %+v", resp)
+	}
+}
+
+func TestParseCryptoOrderNotify(t *testing.T) {
+	notify, err := ParseOrderNotify([]byte(`{"order_no":"C10001","network":"TRC20"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if notify.Network != "TRC20" {
+		t.Fatalf("network not parsed: %+v", notify)
+	}
+}

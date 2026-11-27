@@ -29,4 +29,8 @@ final class PaymentMethod
     public const PAYOUT_DEBIT_CARD = 'debitcard';
     /** 银行账户（USD 需同时传 routing_code，ACH 路由编号） */
     public const PAYOUT_BANK_CARD = 'bankcard';
+    /** Chime（account 为 Chime 标识） */
+    public const PAYOUT_CHIME = 'chime';
+    /** Zelle（account 为邮箱或手机号） */
+    public const PAYOUT_ZELLE = 'zelle';
 }

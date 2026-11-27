@@ -1,6 +1,6 @@
 # CoCoPay 商户 SDK（Golang）
 
-帮助商户快速接入 CoCoPay 支付网关的 Golang SDK。覆盖：代收下单/查询、代付下单/查询、余额查询、异步通知验签。
+帮助商户快速接入 CoCoPay 支付网关的 Golang SDK。覆盖：普通及虚拟币代收/代付下单与查询、余额查询、异步通知验签。虚拟币接口通过 `network`（TRC20/BEP20/ERC20）和 `currency`（USDT/USDC）指定网络与币种。
 
 仓库地址：https://github.com/CoCoPay-US/cocosdk
 
@@ -64,6 +64,10 @@ func main() {
 | `QueryCollectionOrder` | `POST /v1/payment/collection/query` |
 | `CreatePayOutOrder` | `POST /v1/payment/pay_out/create` |
 | `QueryPayOutOrder` | `POST /v1/payment/pay_out/query` |
+| `CreateCryptoCollectionOrder` | `POST /v1/crypto/collection/create` |
+| `QueryCryptoCollectionOrder` | `POST /v1/crypto/collection/query` |
+| `CreateCryptoPayOutOrder` | `POST /v1/crypto/pay_out/create` |
+| `QueryCryptoPayOutOrder` | `POST /v1/crypto/pay_out/query` |
 | `QueryBalance` | `POST /v1/merchant/balance/query` |
 
 订单状态常量：`CollectionState*` / `PayOutState*`；通知状态：`NotifyState*`。

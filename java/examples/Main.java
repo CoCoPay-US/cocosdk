@@ -50,7 +50,18 @@ public class Main {
         CocopayClient.CreatePayOutOrderReply payResp = client.createPayOutOrder(payReq);
         System.out.println("代付订单创建成功: " + payResp.orderNo + " status=" + payResp.status);
 
-        // 4. 查询余额
+        // 4. 创建虚拟币代收订单
+        CocopayClient.CreateCryptoCollectionOrderRequest cryptoReq = new CocopayClient.CreateCryptoCollectionOrderRequest();
+        cryptoReq.mchOrderNo = "CC" + System.currentTimeMillis();
+        cryptoReq.currency = "USDT";
+        cryptoReq.network = "TRC20";
+        cryptoReq.amount = "20.00";
+        cryptoReq.clientIp = "203.0.113.10";
+        cryptoReq.deviceId = "device_9f3a2b7c";
+        CocopayClient.CreateCryptoCollectionOrderReply cryptoResp = client.createCryptoCollectionOrder(cryptoReq);
+        System.out.println("虚拟币代收订单创建成功: " + cryptoResp.orderNo + " " + cryptoResp.payAddress + " " + cryptoResp.network);
+
+        // 5. 查询余额
         CocopayClient.QueryBalanceReply balance = client.queryBalance();
         for (CocopayClient.BalanceItem b : balance.balances) {
             System.out.printf("余额: %s 可用=%s 未结算=%s 冻结=%s%n",

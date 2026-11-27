@@ -16,6 +16,14 @@ public final class Endpoints {
     public static final String PATH_PAYOUT_CREATE = "/v1/payment/pay_out/create";
     /** 查询代付订单 */
     public static final String PATH_PAYOUT_QUERY = "/v1/payment/pay_out/query";
+    /** 创建虚拟币代收订单 */
+    public static final String PATH_CRYPTO_COLLECTION_CREATE = "/v1/crypto/collection/create";
+    /** 查询虚拟币代收订单 */
+    public static final String PATH_CRYPTO_COLLECTION_QUERY = "/v1/crypto/collection/query";
+    /** 创建虚拟币代付订单 */
+    public static final String PATH_CRYPTO_PAYOUT_CREATE = "/v1/crypto/pay_out/create";
+    /** 查询虚拟币代付订单 */
+    public static final String PATH_CRYPTO_PAYOUT_QUERY = "/v1/crypto/pay_out/query";
     /** 查询商户余额 */
     public static final String PATH_BALANCE_QUERY = "/v1/merchant/balance/query";
 }

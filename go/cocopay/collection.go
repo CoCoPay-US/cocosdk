@@ -49,17 +49,21 @@ type QueryCollectionOrderRequest struct {
 
 // QueryCollectionOrderReply 查询代收订单响应（字段与异步通知统一）
 type QueryCollectionOrderReply struct {
-	MchNo             int64  `json:"mch_no"`
-	OrderNo           string `json:"order_no"`
-	MchOrderNo        string `json:"mch_order_no"`
-	Currency          string `json:"currency"`
-	OrderAmount       string `json:"order_amount"`       // 订单金额（字符串，保留 2 位小数）
-	TransactionAmount string `json:"transaction_amount"` // 实际支付金额（字符串，保留 2 位小数）
-	State             string `json:"state"`              // 终态见 NotifyState* 常量；中间态为 init/pending_audit/pending/pending_risk
-	FailReason        string `json:"fail_reason"`
-	CompleteTime      int64  `json:"complete_time"` // 毫秒时间戳，仅成功时返回
-	PayURL            string `json:"pay_url"`       // 仅支付中状态返回
-	Extra             string `json:"extra"`
+	MchNo                int64  `json:"mch_no"`
+	OrderNo              string `json:"order_no"`
+	MchOrderNo           string `json:"mch_order_no"`
+	Currency             string `json:"currency"`
+	OrderAmount          string `json:"order_amount"`       // 订单金额（字符串，保留 2 位小数）
+	TransactionAmount    string `json:"transaction_amount"` // 实际支付金额（字符串，保留 2 位小数）
+	State                string `json:"state"`              // 终态见 NotifyState* 常量；中间态为 init/pending_audit/pending/pending_risk
+	FailReason           string `json:"fail_reason"`
+	CompleteTime         int64  `json:"complete_time"` // 毫秒时间戳，仅成功时返回
+	PayURL               string `json:"pay_url"`       // 仅支付中状态返回
+	Extra                string `json:"extra"`
+	PayAddress           string `json:"pay_address"`
+	Network              string `json:"network"`
+	AddressExpireSeconds int64  `json:"address_expire_seconds"`
+	AddressExpireTime    int64  `json:"address_expire_time"` // Unix 毫秒时间戳
 }
 
 // CreateCollectionOrder 创建代收订单

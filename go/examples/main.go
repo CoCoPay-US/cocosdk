@@ -77,7 +77,21 @@ func main() {
 	}
 	fmt.Printf("代付订单创建成功: order_no=%s status=%d\n", payResp.OrderNo, payResp.Status)
 
-	// 5. 查询余额
+	// 5. 创建虚拟币代收订单
+	cryptoResp, err := client.CreateCryptoCollectionOrder(ctx, &cocopay.CreateCryptoCollectionOrderRequest{
+		MchOrderNo: "CC" + time.Now().Format("20060102150405"),
+		Currency:   "USDT",
+		Network:    "TRC20",
+		Amount:     "20.00",
+		ClientIP:   "203.0.113.10",
+		DeviceID:   "device_9f3a2b7c",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("虚拟币代收订单创建成功: order_no=%s address=%s network=%s\n", cryptoResp.OrderNo, cryptoResp.PayAddress, cryptoResp.Network)
+
+	// 6. 查询余额
 	balance, err := client.QueryBalance(ctx)
 	if err != nil {
 		log.Fatal(err)

@@ -208,6 +208,10 @@ public class CocopayClient {
         public long completeTime;      // 毫秒时间戳，仅成功时返回
         public String payUrl;          // 仅支付中状态返回
         public String extra;
+        public String payAddress;
+        public String network;
+        public long addressExpireSeconds;
+        public long addressExpireTime; // Unix 毫秒时间戳
     }
 
     public QueryCollectionOrderReply queryCollectionOrder(QueryCollectionOrderRequest req) {
@@ -269,10 +273,137 @@ public class CocopayClient {
         public long completeTime;
         public String failReason;
         public String extra;
+        public String network;
+        public String account;         // 虚拟币收款钱包地址
     }
 
     public QueryPayOutOrderReply queryPayOutOrder(QueryPayOutOrderRequest req) {
         return MAPPER.convertValue(doPost(Endpoints.PATH_PAYOUT_QUERY, req), QueryPayOutOrderReply.class);
+    }
+
+    // ============================== 虚拟币 ==============================
+
+    /** 创建虚拟币代收订单请求 */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class CreateCryptoCollectionOrderRequest {
+        public String mchOrderNo;
+        public String currency;        // USDT/USDC
+        public String network;         // TRC20/BEP20/ERC20
+        public String amount;          // 订单金额，保留 2 位小数
+        public String clientIp;
+        public String notifyUrl;
+        public String extra;
+        public String mchUserId;
+        public String deviceId;        // 是否必填取决于商户配置
+        public List<GoodsInfo> goodsInfos;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class CreateCryptoCollectionOrderReply {
+        public String orderNo;
+        public String mchOrderNo;
+        public int status;
+        public String failReason;
+        public String payUrl;
+        public String extra;
+        public String payAddress;
+        public String network;
+        public String currency;
+        public long addressExpireSeconds;
+        public long addressExpireTime; // Unix 毫秒时间戳
+    }
+
+    public CreateCryptoCollectionOrderReply createCryptoCollectionOrder(CreateCryptoCollectionOrderRequest req) {
+        return MAPPER.convertValue(doPost(Endpoints.PATH_CRYPTO_COLLECTION_CREATE, req), CreateCryptoCollectionOrderReply.class);
+    }
+
+    /** 查询虚拟币代收订单请求（orderNo 与 mchOrderNo 至少填一个） */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class QueryCryptoCollectionOrderRequest {
+        public String orderNo;
+        public String mchOrderNo;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class QueryCryptoCollectionOrderReply {
+        public String orderNo;
+        public String mchOrderNo;
+        public String currency;
+        public String network;
+        public String amount;
+        public String payedAmount;
+        public int status;
+        public String failReason;
+        public long completeTime;
+        public String payUrl;
+        public String extra;
+        public String mchNo;
+        public String orderAmount;
+        public String transactionAmount;
+        public String state;
+        public String payAddress;
+        public long addressExpireSeconds;
+        public long addressExpireTime;
+    }
+
+    public QueryCryptoCollectionOrderReply queryCryptoCollectionOrder(QueryCryptoCollectionOrderRequest req) {
+        return MAPPER.convertValue(doPost(Endpoints.PATH_CRYPTO_COLLECTION_QUERY, req), QueryCryptoCollectionOrderReply.class);
+    }
+
+    /** 创建虚拟币代付订单请求 */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class CreateCryptoPayOutOrderRequest {
+        public String mchOrderNo;
+        public String amount;
+        public String currency;
+        public String network;
+        public String account;         // 收款钱包地址
+        public String notifyUrl;
+        public String extra;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class CreateCryptoPayOutOrderReply {
+        public String orderNo;
+        public String mchOrderNo;
+        public int status;
+        public String failReason;
+        public String extra;
+        public String network;
+        public String currency;
+        public String account;
+    }
+
+    public CreateCryptoPayOutOrderReply createCryptoPayOutOrder(CreateCryptoPayOutOrderRequest req) {
+        return MAPPER.convertValue(doPost(Endpoints.PATH_CRYPTO_PAYOUT_CREATE, req), CreateCryptoPayOutOrderReply.class);
+    }
+
+    /** 查询虚拟币代付订单请求（orderNo 与 mchOrderNo 至少填一个） */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class QueryCryptoPayOutOrderRequest {
+        public String orderNo;
+        public String mchOrderNo;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class QueryCryptoPayOutOrderReply {
+        public String mchNo;
+        public String mchOrderNo;
+        public String orderNo;
+        public int status;
+        public String currency;
+        public String network;
+        public long completeTime;
+        public String failReason;
+        public String extra;
+        public String orderAmount;
+        public String transactionAmount;
+        public String state;
+        public String account;
+    }
+
+    public QueryCryptoPayOutOrderReply queryCryptoPayOutOrder(QueryCryptoPayOutOrderRequest req) {
+        return MAPPER.convertValue(doPost(Endpoints.PATH_CRYPTO_PAYOUT_QUERY, req), QueryCryptoPayOutOrderReply.class);
     }
 
     // ============================== 余额 ==============================

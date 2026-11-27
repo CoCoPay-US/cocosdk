@@ -1,6 +1,6 @@
 # CoCoPay 商户 SDK（Node.js）
 
-CoCoPay 支付网关商户接入 SDK：代收下单/查询、代付下单/查询、余额查询、异步通知验签。**零第三方依赖**（仅使用 Node.js 内置 `crypto`/`http`/`https`），Node.js >= 18（测试使用内置 `node:test`）。
+CoCoPay 支付网关商户接入 SDK：普通及虚拟币代收/代付下单与查询、余额查询、异步通知验签。虚拟币接口通过 `network`（TRC20/BEP20/ERC20）和 `currency`（USDT/USDC）指定网络与币种。**零第三方依赖**（仅使用 Node.js 内置 `crypto`/`http`/`https`），Node.js >= 18（测试使用内置 `node:test`）。
 
 ## 安装
 
@@ -51,6 +51,10 @@ console.log(resp.pay_url)
 | `queryCollectionOrder(req)` | `POST /v1/payment/collection/query` |
 | `createPayOutOrder(req)` | `POST /v1/payment/pay_out/create` |
 | `queryPayOutOrder(req)` | `POST /v1/payment/pay_out/query` |
+| `createCryptoCollectionOrder(req)` | `POST /v1/crypto/collection/create` |
+| `queryCryptoCollectionOrder(req)` | `POST /v1/crypto/collection/query` |
+| `createCryptoPayOutOrder(req)` | `POST /v1/crypto/pay_out/create` |
+| `queryCryptoPayOutOrder(req)` | `POST /v1/crypto/pay_out/query` |
 | `queryBalance()` | `POST /v1/merchant/balance/query` |
 
 支付方式常量：`PaymentMethod.CASHAPP/PAYPAL/GOOGLEPAY/APPLEPAY`（代收）；`PaymentMethod.PAYOUT_CASHAPP/PAYOUT_PAYPAL/PAYOUT_DEBIT_CARD/PAYOUT_BANK_CARD`（代付）。

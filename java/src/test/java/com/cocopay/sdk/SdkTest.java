@@ -212,4 +212,45 @@ class SdkTest {
             server.stop(0);
         }
     }
+
+    @Test
+    void createCryptoCollectionOrder() throws Exception {
+        KeyPair kp = genKeyPair();
+        StringBuilder requestBody = new StringBuilder();
+        com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(
+                new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/v1/crypto/collection/create", exchange -> {
+            requestBody.append(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+            byte[] response = ("{\"code\":200,\"data\":{\"order_no\":\"C10001\",\"pay_address\":\"TAddress\","
+                    + "\"network\":\"TRC20\",\"currency\":\"USDT\",\"address_expire_seconds\":1800,"
+                    + "\"address_expire_time\":1764335486000}}").getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", "application/json");
+            exchange.sendResponseHeaders(200, response.length);
+            exchange.getResponseBody().write(response);
+            exchange.close();
+        });
+        server.start();
+        try {
+            CocopayClient client = CocopayClient.Config.builder()
+                    .baseUrl("http://127.0.0.1:" + server.getAddress().getPort())
+                    .mchNo("100000")
+                    .privateKey(kp.getPrivate())
+                    .build();
+            CocopayClient.CreateCryptoCollectionOrderRequest req = new CocopayClient.CreateCryptoCollectionOrderRequest();
+            req.mchOrderNo = "CC001";
+            req.currency = "USDT";
+            req.network = "TRC20";
+            req.amount = "20.00";
+            req.clientIp = "203.0.113.10";
+            CocopayClient.CreateCryptoCollectionOrderReply resp = client.createCryptoCollectionOrder(req);
+            assertEquals("C10001", resp.orderNo);
+            assertEquals("TAddress", resp.payAddress);
+            assertEquals(1800, resp.addressExpireSeconds);
+            assertEquals(1764335486000L, resp.addressExpireTime);
+            assertTrue(requestBody.toString().contains("\"network\":\"TRC20\""));
+            assertEquals("TRC20", NotifyUtil.parseOrderNotify("{\"order_no\":\"C10001\",\"network\":\"TRC20\"}").network);
+        } finally {
+            server.stop(0);
+        }
+    }
 }

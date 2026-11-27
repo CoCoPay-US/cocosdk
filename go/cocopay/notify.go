@@ -22,6 +22,7 @@ type OrderNotify struct {
 	CompleteTime      int64  `json:"complete_time"`
 	FailReason        string `json:"fail_reason"`
 	Extra             string `json:"extra"`
+	Network           string `json:"network"` // 虚拟币订单网络，普通订单为空
 	// 代付通知额外字段
 	Account     string `json:"account"`
 	AccountName string `json:"account_name"`

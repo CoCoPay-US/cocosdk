@@ -104,7 +104,7 @@ class CocopayClient
     /**
      * 查询代收订单（order_no 与 mch_order_no 至少填一个）
      *
-     * @return array{mch_no: string, order_no: string, mch_order_no: string, currency: string, order_amount: string, transaction_amount: string, state: string, fail_reason: string, complete_time: int, pay_url: string, extra: string}
+     * @return array{mch_no: string, order_no: string, mch_order_no: string, currency: string, order_amount: string, transaction_amount: string, state: string, fail_reason: string, complete_time: int, pay_url: string, extra: string, pay_address: string, network: string, address_expire_seconds: int, address_expire_time: int}
      *               金额字段（order_amount/transaction_amount）为字符串，保留 2 位小数（如 "100.00"）
      */
     public function queryCollectionOrder(array $req): array
@@ -127,12 +127,48 @@ class CocopayClient
     /**
      * 查询代付订单（order_no 与 mch_order_no 至少填一个）
      *
-     * @return array{mch_no: string, order_no: string, mch_order_no: string, currency: string, order_amount: string, transaction_amount: string, state: string, complete_time: int, fail_reason: string, extra: string}
+     * @return array{mch_no: string, order_no: string, mch_order_no: string, currency: string, order_amount: string, transaction_amount: string, state: string, complete_time: int, fail_reason: string, extra: string, network: string, account: string}
      *               金额字段（order_amount/transaction_amount，snake_case 键）为字符串，保留 2 位小数（如 "100.00"）
      */
     public function queryPayOutOrder(array $req): array
     {
         return $this->do(Endpoints::PATH_PAYOUT_QUERY, $req);
+    }
+
+    /**
+     * 创建虚拟币代收订单
+     *
+     * @param array $req {mch_order_no, currency, network, amount, client_ip, notify_url?, extra?, mch_user_id?, device_id?, goods_infos?}
+     *                    network: TRC20/BEP20/ERC20；currency: USDT/USDC
+     * @return array{order_no: string, mch_order_no: string, status: int, fail_reason: string, pay_url: string, extra: string, pay_address: string, network: string, currency: string, address_expire_seconds: int, address_expire_time: int}
+     */
+    public function createCryptoCollectionOrder(array $req): array
+    {
+        return $this->do(Endpoints::PATH_CRYPTO_COLLECTION_CREATE, $req);
+    }
+
+    /** 查询虚拟币代收订单（order_no 与 mch_order_no 至少填一个） */
+    public function queryCryptoCollectionOrder(array $req): array
+    {
+        return $this->do(Endpoints::PATH_CRYPTO_COLLECTION_QUERY, $req);
+    }
+
+    /**
+     * 创建虚拟币代付订单
+     *
+     * @param array $req {mch_order_no, amount, currency, network, account, notify_url?, extra?}
+     *                    account 为收款钱包地址
+     * @return array{order_no: string, mch_order_no: string, status: int, fail_reason: string, extra: string, network: string, currency: string, account: string}
+     */
+    public function createCryptoPayOutOrder(array $req): array
+    {
+        return $this->do(Endpoints::PATH_CRYPTO_PAYOUT_CREATE, $req);
+    }
+
+    /** 查询虚拟币代付订单（order_no 与 mch_order_no 至少填一个） */
+    public function queryCryptoPayOutOrder(array $req): array
+    {
+        return $this->do(Endpoints::PATH_CRYPTO_PAYOUT_QUERY, $req);
     }
 
     /**

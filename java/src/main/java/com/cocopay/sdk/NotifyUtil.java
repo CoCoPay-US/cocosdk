@@ -66,6 +66,7 @@ public final class NotifyUtil {
         public long completeTime;
         public String failReason;
         public String extra;
+        public String network;        // 虚拟币订单网络，普通订单为空
         public String account;        // 代付通知额外字段
         public String accountName;    // 代付通知额外字段
         public String refundAmount;   // 退款通知额外字段（字符串，保留 2 位小数）

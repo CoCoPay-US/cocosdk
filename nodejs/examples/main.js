@@ -48,7 +48,18 @@ async function main() {
   })
   console.log('代付订单创建成功:', payResp.order_no, payResp.status)
 
-  // 4. 查询余额
+  // 4. 创建虚拟币代收订单
+  const cryptoResp = await client.createCryptoCollectionOrder({
+    mch_order_no: 'CC' + Date.now(),
+    currency: 'USDT',
+    network: 'TRC20',
+    amount: '20.00',
+    client_ip: '203.0.113.10',
+    device_id: 'device_9f3a2b7c',
+  })
+  console.log('虚拟币代收订单创建成功:', cryptoResp.order_no, cryptoResp.pay_address, cryptoResp.network)
+
+  // 5. 查询余额
   const {balances} = await client.queryBalance()
   for (const b of balances) {
     console.log(`余额: ${b.currency} 可用=${b.availableBalance} 未结算=${b.unsettledBalance} 冻结=${b.frozenBalance}`)

@@ -73,4 +73,18 @@ assertTrue(SignUtil::verifyPSS(base64_encode($pubDer), $content, SignUtil::parse
 // 待签名串格式
 assertTrue(SignUtil::buildSignContent('100000', '1704067200', 'a1b2', '{"a":1}') === '100000,1704067200,a1b2,{"a":1}', '待签名串格式');
 
+require_once __DIR__ . '/../src/ApiException.php';
+require_once __DIR__ . '/../src/Endpoints.php';
+require_once __DIR__ . '/../src/CocopayClient.php';
+
+assertTrue(\Cocopay\Sdk\Endpoints::PATH_CRYPTO_COLLECTION_CREATE === '/v1/crypto/collection/create', '虚拟币代收创建地址');
+assertTrue(\Cocopay\Sdk\Endpoints::PATH_CRYPTO_COLLECTION_QUERY === '/v1/crypto/collection/query', '虚拟币代收查询地址');
+assertTrue(\Cocopay\Sdk\Endpoints::PATH_CRYPTO_PAYOUT_CREATE === '/v1/crypto/pay_out/create', '虚拟币代付创建地址');
+assertTrue(\Cocopay\Sdk\Endpoints::PATH_CRYPTO_PAYOUT_QUERY === '/v1/crypto/pay_out/query', '虚拟币代付查询地址');
+assertTrue(method_exists(\Cocopay\Sdk\CocopayClient::class, 'createCryptoCollectionOrder'), '虚拟币代收创建方法');
+assertTrue(method_exists(\Cocopay\Sdk\CocopayClient::class, 'queryCryptoCollectionOrder'), '虚拟币代收查询方法');
+assertTrue(method_exists(\Cocopay\Sdk\CocopayClient::class, 'createCryptoPayOutOrder'), '虚拟币代付创建方法');
+assertTrue(method_exists(\Cocopay\Sdk\CocopayClient::class, 'queryCryptoPayOutOrder'), '虚拟币代付查询方法');
+assertTrue(NotifyUtil::parseOrderNotify('{"order_no":"C10001","network":"TRC20"}')['network'] === 'TRC20', '虚拟币通知 network 解析');
+
 echo "\n全部测试通过\n";

@@ -56,7 +56,18 @@ $payResp = $client->createPayOutOrder([
 ]);
 echo "代付订单创建成功: {$payResp['order_no']} status={$payResp['status']}\n";
 
-// 4. 查询余额
+// 4. 创建虚拟币代收订单
+$cryptoResp = $client->createCryptoCollectionOrder([
+    'mch_order_no' => 'CC' . time(),
+    'currency'     => 'USDT',
+    'network'      => 'TRC20',
+    'amount'       => '20.00',
+    'client_ip'    => '203.0.113.10',
+    'device_id'    => 'device_9f3a2b7c',
+]);
+echo "虚拟币代收订单创建成功: {$cryptoResp['order_no']} {$cryptoResp['pay_address']} {$cryptoResp['network']}\n";
+
+// 5. 查询余额
 $balance = $client->queryBalance();
 foreach ($balance['balances'] as $b) {
     // 各余额字段为字符串金额（保留 2 位小数，如 "100.00"）

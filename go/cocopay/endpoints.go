@@ -13,6 +13,14 @@ const (
 	PathPayOutCreate = "/v1/payment/pay_out/create"
 	// PathPayOutQuery 查询代付订单
 	PathPayOutQuery = "/v1/payment/pay_out/query"
+	// PathCryptoCollectionCreate 创建虚拟币代收订单
+	PathCryptoCollectionCreate = "/v1/crypto/collection/create"
+	// PathCryptoCollectionQuery 查询虚拟币代收订单
+	PathCryptoCollectionQuery = "/v1/crypto/collection/query"
+	// PathCryptoPayOutCreate 创建虚拟币代付订单
+	PathCryptoPayOutCreate = "/v1/crypto/pay_out/create"
+	// PathCryptoPayOutQuery 查询虚拟币代付订单
+	PathCryptoPayOutQuery = "/v1/crypto/pay_out/query"
 	// PathBalanceQuery 查询商户余额
 	PathBalanceQuery = "/v1/merchant/balance/query"
 )
